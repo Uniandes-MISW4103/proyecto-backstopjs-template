@@ -78,8 +78,8 @@ iniciar sesión antes de la captura; el script que genere `backstop_scenarios.js
   - `scenarios`: se cargan desde `backstop_scenarios.json`.
   - `onBeforeScript` / `onReadyScript`: scripts de `backstop_data/scripts/` que se ejecutan antes de
     cargar la página y cuando está lista (por ejemplo, para iniciar sesión o cerrar un aviso).
-  - `report`: reporte HTML (`browser`, se abre al terminar `test`) y reporte JUnit XML (`CI`, en
-    `backstop_data/ci_report/`).
+  - `report`: reporte HTML (`browser`, se abre al terminar `test`), reporte JUnit XML (`CI`, en
+    `backstop_data/ci_report/`) y reporte JSON (`json`, en `backstop_data/json_report/`).
   - `engine`: `puppeteer`, con `--no-sandbox` para poder ejecutarse en contenedores.
 - **`backstop_scenarios.json`**: cada escenario define `label`, `url` (versión a probar),
   `referenceUrl` (versión de referencia), selectores a capturar u ocultar, interacciones previas
@@ -98,9 +98,14 @@ Un escenario sobre la página de registro del demo
 como referencia y como prueba. Su `onReadyScript`, `stackblitz-register.js`, inicia el proyecto en
 StackBlitz y llena el formulario con el nombre, el correo y la contraseña de `ABP_ADMIN_*`: muestra
 cómo usar las credenciales del `.env` sin resolver las pruebas del proyecto. `reference` captura la
-página y `test` la vuelve a capturar y compara con un umbral de 0,1 %; como las dos capturas siguen
-los mismos pasos, la prueba pasa. Para ver una diferencia, cambien un valor del formulario en el
-script (por ejemplo, el nombre) y ejecuten `test` de nuevo.
+página y `test` (`test.js`) la vuelve a capturar y compara con un umbral de 0,1 %; como las dos
+capturas siguen los mismos pasos, la prueba pasa. Para ver una diferencia, cambien un valor del
+formulario en el script (por ejemplo, el nombre) y ejecuten `test` de nuevo.
+
+Después de comparar, `test.js` convierte el reporte JSON de BackstopJS en
+`backstop_data/json_report/resultados.json`, con un elemento por par de la misma forma que el de la
+[comparación del proyecto](#comparación-del-proyecto). BackstopJS solo guarda la imagen de
+diferencias de un par que supera su umbral; en los demás, `diferencias` es `null`.
 
 ## Comparación del proyecto
 
@@ -136,9 +141,12 @@ screenshots/
 ```
 
 `porcentaje` es la diferencia entre las dos capturas, de 0 a 100, y `base`, `rc` y `diferencias` son
-las rutas de las tres imágenes, relativas a `screenshots/reporte/`. `index.html` muestra, para cada
-paso, las tres imágenes y el porcentaje, agrupados por herramienta y escenario. El ejemplo incluido
-no hace esta comparación: el script `test` de `package.json` es el que la debe ejecutar.
+las rutas de las tres imágenes, relativas a `screenshots/reporte/`. Si las dos capturas son
+idénticas, `porcentaje` es 0 y `diferencias` puede ser `null`. `index.html` muestra, para cada
+paso, las imágenes y el porcentaje, agrupados por herramienta y escenario. El ejemplo incluido
+compara dos capturas de otra página: el script `test` de `package.json` es el que debe ejecutar la
+comparación del proyecto. Con `misMatchThreshold` en 0, BackstopJS guarda la imagen de diferencias
+de todo par cuyas capturas no son iguales.
 
 ## Solución de problemas
 
