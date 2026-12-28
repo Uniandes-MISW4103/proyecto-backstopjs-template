@@ -102,6 +102,44 @@ página y `test` la vuelve a capturar y compara con un umbral de 0,1 %; como las
 los mismos pasos, la prueba pasa. Para ver una diferencia, cambien un valor del formulario en el
 script (por ejemplo, el nombre) y ejecuten `test` de nuevo.
 
+## Comparación del proyecto
+
+En el proyecto, los escenarios E2E toman una captura después de cada paso en las dos versiones de la
+aplicación, y `npm run backstopjs:test`, desde la raíz del repositorio y sin intervención manual, las
+compara. Todo queda en la carpeta `screenshots/` de la raíz del repositorio, que está en el
+`.gitignore`:
+
+```plaintext
+screenshots/
+├── base/<herramienta>/ESC-##/NN.png   # captura del paso NN en la versión base
+├── rc/<herramienta>/ESC-##/NN.png     # captura del mismo paso en la versión rc
+└── reporte/
+    ├── index.html                     # reporte de la comparación
+    └── resultados.json                # un elemento por paso comparado
+```
+
+`<herramienta>` es el módulo E2E que tomó la captura (`cypress`, `playwright`, `puppeteer` o
+`kraken`). `resultados.json` es una lista con un elemento por paso comparado:
+
+```json
+[
+  {
+    "herramienta": "kraken",
+    "escenario": "ESC-21",
+    "paso": 3,
+    "porcentaje": 12.5,
+    "base": "../base/kraken/ESC-21/03.png",
+    "rc": "../rc/kraken/ESC-21/03.png",
+    "diferencias": "kraken/ESC-21/03.png"
+  }
+]
+```
+
+`porcentaje` es la diferencia entre las dos capturas, de 0 a 100, y `base`, `rc` y `diferencias` son
+las rutas de las tres imágenes, relativas a `screenshots/reporte/`. `index.html` muestra, para cada
+paso, las tres imágenes y el porcentaje, agrupados por herramienta y escenario. El ejemplo incluido
+no hace esta comparación: el script `test` de `package.json` es el que la debe ejecutar.
+
 ## Solución de problemas
 
 - **`Could not find Chrome (ver. …)`**: la descarga del navegador no se ejecutó durante la
