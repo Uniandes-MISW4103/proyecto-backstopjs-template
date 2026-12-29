@@ -68,6 +68,9 @@ los copien en el módulo: `abp.cjs` lee ese archivo. Las variables disponibles s
 base), `ABP_RC_URL` (versión nueva), `ABP_ADMIN_NAME`, `ABP_ADMIN_EMAIL` y `ABP_ADMIN_PASSWORD`. Una
 variable de entorno con el mismo nombre tiene prioridad sobre el `.env`; fuera de un repositorio del
 proyecto (sin `.env`) se usan los valores por defecto de `abp.cjs`.
+Las llaves propias del equipo (por ejemplo, `DIN_KEY` y `ALE_SEED`, de la generación de datos) van
+en `.env.secrets`, en la raíz del repositorio: no se versiona, y `abp.cjs` lo carga en las variables
+de entorno si existe.
 
 Los scripts de `backstop_data/scripts/` la leen con `require("../../abp.cjs")`, por ejemplo para
 iniciar sesión antes de la captura; el script que genere `backstop_scenarios.json` puede usar
