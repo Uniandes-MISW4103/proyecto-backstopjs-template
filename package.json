@@ -24,7 +24,7 @@
   "scripts": {
     "prepare": "",
     "reference": "backstop reference --config=backstop.js",
-    "test": "backstop test --config=backstop.js",
+    "test": "node test.js",
     "test:ui": "backstop openReport --config=backstop.js",
     "approve": "backstop approve --config=backstop.js"
   },
