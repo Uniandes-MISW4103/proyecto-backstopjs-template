@@ -1,6 +1,6 @@
 // onReadyScript of the example scenario, on an external demo (not the application under test): starts
 // the StackBlitz project and fills the registration form with the administrator credentials of the
-// repository's .env (see abp.cjs).
+// repository's .env.sesion (see abp.cjs).
 const abp = require("../../abp.cjs");
 
 module.exports = async (page) => {
